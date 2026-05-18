@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esra Kamalak — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:      #070712;
+      --bg2:     #0e0e22;
+      --bg3:     #14143a;
+      --accent:  #7c5cfc;
+      --accent2: #a78bfa;
+      --accent3: #60a5fa;
+      --glow:    rgba(124,92,252,0.15);
+      --text:    #e8e6f5;
+      --muted:   #7875a0;
+      --border:  rgba(124,92,252,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* GRID BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,252,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,252,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 4rem;
+      background: rgba(7,7,18,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700; font-style: italic;
+      color: var(--accent2); text-decoration: none; letter-spacing: 0.03em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent2); }
+
+    /* HERO */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 8rem 4rem 4rem; position: relative; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      filter: blur(80px);
+    }
+    .orb1 { width: 600px; height: 600px; background: rgba(124,92,252,0.12); top: 10%; right: -100px; }
+    .orb2 { width: 400px; height: 400px; background: rgba(30,20,80,0.5); bottom: 0; left: 80px; }
+    .orb3 { width: 250px; height: 250px; background: rgba(96,165,250,0.07); top: 60px; left: 35%; }
+
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.18em; color: var(--accent3);
+      margin-bottom: 1.6rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-tag::before {
+      content: ''; display: inline-block;
+      width: 28px; height: 1px; background: var(--accent3);
+    }
+
+    h1.hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: 1.0; font-weight: 700;
+      margin-bottom: 0.3rem;
+      animation: fadeUp 0.7s 0.08s ease both;
+    }
+    h1.hero-name .first { color: var(--text); }
+    h1.hero-name .last { color: var(--accent2); font-style: italic; }
+
+    .hero-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem; color: var(--muted); letter-spacing: 0.08em;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+    .hero-role span { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 540px; margin-bottom: 2.8rem; line-height: 1.85;
+      animation: fadeUp 0.7s 0.22s ease both;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem; border-radius: 6px;
+      font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; transition: all 0.25s;
+      cursor: pointer; border: none; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 0 28px rgba(124,92,252,0.4);
+    }
+    .btn-primary:hover {
+      background: var(--accent2);
+      box-shadow: 0 0 44px rgba(124,92,252,0.6);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent); color: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS */
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 6rem 4rem; position: relative; z-index: 1; }
+    .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+    .section-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      line-height: 1.1; margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 4rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .about-facts { display: flex; flex-direction: column; gap: 1rem; }
+    .fact-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.4rem; transition: border-color 0.2s;
+    }
+    .fact-card:hover { border-color: var(--accent); }
+    .fact-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.25rem;
+    }
+    .fact-value { font-size: 0.9rem; color: var(--text); }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; }
+    .skill-group {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.6rem;
+      transition: all 0.25s; position: relative; overflow: hidden;
+    }
+    .skill-group::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .skill-group:hover { border-color: rgba(124,92,252,0.35); transform: translateY(-4px); }
+    .skill-group:hover::before { opacity: 1; }
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag {
+      background: rgba(124,92,252,0.08); border: 1px solid rgba(124,92,252,0.2);
+      color: var(--text); font-size: 0.8rem;
+      padding: 0.28rem 0.75rem; border-radius: 100px;
+    }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+    .project-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .project-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--glow), transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-card:hover {
+      border-color: rgba(124,92,252,0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .project-card:hover::after { opacity: 1; }
+
+    .project-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; color: rgba(124,92,252,0.1);
+      line-height: 1; font-weight: 700;
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 700;
+      position: relative; z-index: 1;
+    }
+    .project-desc {
+      color: var(--muted); font-size: 0.9rem; line-height: 1.75;
+      flex: 1; position: relative; z-index: 1;
+    }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; position: relative; z-index: 1; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--accent2); text-decoration: none;
+      font-size: 0.83rem; font-weight: 500;
+      margin-top: auto; position: relative; z-index: 1;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* CV */
+    #cv { text-align: center; }
+    .cv-cards { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+    .cv-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2.2rem 2.8rem;
+      text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+      transition: all 0.25s; min-width: 190px;
+    }
+    .cv-card:hover {
+      border-color: var(--accent); transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(124,92,252,0.15);
+    }
+    .cv-icon { font-size: 2.2rem; }
+    .cv-lang { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; }
+    .cv-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-intro { color: var(--muted); font-size: 1rem; line-height: 1.85; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--text); text-decoration: none;
+      padding: 0.95rem 1.4rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; transition: all 0.2s; font-size: 0.92rem;
+    }
+    .contact-link:hover {
+      border-color: var(--accent); color: var(--accent2); transform: translateX(6px);
+    }
+    .contact-icon { font-size: 1.2rem; width: 28px; }
+
+    .contact-right {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2.2rem;
+    }
+    .contact-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; margin-bottom: 1.4rem; font-weight: 700;
+    }
+    .exp-item {
+      display: flex; gap: 1rem; margin-bottom: 1.3rem;
+      padding-bottom: 1.3rem; border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .exp-dot {
+      width: 9px; height: 9px; background: var(--accent);
+      border-radius: 50%; margin-top: 0.55rem; flex-shrink: 0;
+    }
+    .exp-title { font-weight: 500; margin-bottom: 0.15rem; font-size: 0.92rem; }
+    .exp-org { color: var(--accent2); font-size: 0.82rem; }
+    .exp-date { color: var(--muted); font-size: 0.78rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2.5rem 4rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem; position: relative; z-index: 1;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.75rem; }
+      #home { padding: 7rem 1.5rem 3rem; }
+      .section-wrap { padding: 4rem 1.5rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#home" class="nav-logo">Esra K.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-content">
+      <div class="hero-tag">COMPUTER PROGRAMMING · MBP 206 · İZMİR</div>
+      <h1 class="hero-name">
+        <span class="first">Esra</span><br />
+        <span class="last">Kamalak</span>
+      </h1>
+      <p class="hero-role">Python Developer · <span>Game Designer</span> · Systems Analyst</p>
+      <p class="hero-desc">
+        Motivated developer with a Software Engineering background, specialising in
+        AI-driven systems, game design, and applied programming.
+        I build things that work — and make them look good doing it.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="#cv" class="btn btn-outline">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <div class="section-wrap" id="about">
+    <div class="section-eyebrow">Who I am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>
+          I'm <strong>Esra Kamalak</strong>, a computer programming student based in İzmir with a
+          background in Software Engineering from İzmir University of Economics. I transitioned
+          to focus on hands-on development and rapid prototyping — because the best way to learn
+          is to <em>build</em>.
+        </p>
+        <p>
+          My work spans <strong>Python development</strong>, <strong>AI-driven systems</strong>,
+          <strong>game design</strong>, and <strong>3D modelling with Blender</strong>.
+          I have real project experience from an AI outfit recommender to a mythology-inspired
+          strategy board game and a full meal-planning application.
+        </p>
+        <p>
+          Outside of code: oil painting, cooking recipes from different cultures, and long
+          forest walks — usually with a good book.
+        </p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-card">
+          <div class="fact-label">Current Study</div>
+          <div class="fact-value">Associate Degree · Computer Programming<br />Feb 2026 – 2027</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Background</div>
+          <div class="fact-value">BSc Software Engineering<br />İzmir University of Economics</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Languages</div>
+          <div class="fact-value">Turkish · English · Chinese · Korean</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Certification</div>
+          <div class="fact-value">ISG — Occupational Health & Safety</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <div class="section-wrap" id="skills">
+    <div class="section-eyebrow">What I know</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-group">
+        <div class="skill-group-title">Programming</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">PHP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Game Development</div>
+        <div class="skill-tags">
+          <span class="tag">2D Character Design</span>
+          <span class="tag">Game Mechanics</span>
+          <span class="tag">Board Game Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">3D & Design</div>
+        <div class="skill-tags">
+          <span class="tag">Blender</span>
+          <span class="tag">3D Modelling</span>
+          <span class="tag">Visual Concept Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span><span class="tag">MS Word</span>
+          <span class="tag">Excel</span><span class="tag">PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Systems Analysis</div>
+        <div class="skill-tags">
+          <span class="tag">UML</span><span class="tag">SDLC</span>
+          <span class="tag">Requirements Analysis</span><span class="tag">Prototyping</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Turkish — Native</span>
+          <span class="tag">English</span>
+          <span class="tag">Chinese</span>
+          <span class="tag">Korean</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <div class="section-wrap" id="projects">
+    <div class="section-eyebrow">What I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid fade-in">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-title">Meal-Mate</div>
+        <p class="project-desc">
+          A meal planning and recipe discovery application. Users can browse, search, save favourite
+          recipes and manage their profile — complete with authentication, preferences, and settings.
+          Full SDLC lifecycle from proposal to GUI prototype.
+        </p>
+        <div class="project-tech">
+          <span class="tag">Systems Analysis</span>
+          <span class="tag">GUI Design</span>
+          <span class="tag">UML</span>
+          <span class="tag">SDLC</span>
+        </div>
+        <a class="project-link" href="https://github.com/lilblackmerry/MealMate" target="_blank">
+          View on GitHub →
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-title">Take UR Mood</div>
+        <p class="project-desc">
+          An AI-driven shopping assistant that recommends outfits based on items the user already owns.
+          Built core recommendation algorithms for personalised user experiences.
+        </p>
+        <div class="project-tech">
+          <span class="tag">Python</span>
+          <span class="tag">AI</span>
+          <span class="tag">Recommendation System</span>
+        </div>
+        <a class="project-link" href="https://github.com/lilblackmerry" target="_blank">
+          View on GitHub →
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-title">The Curse of The Phoenix</div>
+        <p class="project-desc">
+          A strategy board game inspired by Chinese mythology. Designed card-and-dice-based mechanics,
+          created visual character concepts, and developed a complete competitive ruleset.
+        </p>
+        <div class="project-tech">
+          <span class="tag">Game Design</span>
+          <span class="tag">2D Character Art</span>
+          <span class="tag">Chinese Mythology</span>
+        </div>
+        <a class="project-link" href="https://github.com/lilblackmerry" target="_blank">
+          View on GitHub →
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CV -->
+  <div class="section-wrap" id="cv">
+    <div class="section-eyebrow">Download</div>
+    <h2 class="section-title" style="text-align:center;">Curriculum Vitae</h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto 2.5rem;text-align:center;font-size:0.95rem;">
+      Available in Turkish and English. Click to download the PDF.
+    </p>
+    <div class="cv-cards fade-in">
+      <a class="cv-card" href="cv-tr.pdf" download>
+        <div class="cv-icon">📄</div>
+        <div class="cv-lang">Türkçe</div>
+        <div class="cv-sub">Özgeçmiş · PDF</div>
+      </a>
+      <a class="cv-card" href="cv-en.pdf" download>
+        <div class="cv-icon">📄</div>
+        <div class="cv-lang">English</div>
+        <div class="cv-sub">Resume · PDF</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <div class="section-wrap" id="contact">
+    <div class="section-eyebrow">Get in touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid fade-in">
+      <div>
+        <p class="contact-intro">
+          Open to internship opportunities, collaborations, and interesting projects.
+          Reach out via email or connect on LinkedIn.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:esrakamalakse@gmail.com" class="contact-link">
+            <span class="contact-icon">✉️</span> esrakamalakse@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/esra-kamalak-4673140835/" class="contact-link" target="_blank">
+            <span class="contact-icon">💼</span> linkedin.com/in/esra-kamalak
+          </a>
+          <a href="https://github.com/lilblackmerry" class="contact-link" target="_blank">
+            <span class="contact-icon">🐱</span> github.com/lilblackmerry
+          </a>
+          <a href="tel:+905442951761" class="contact-link">
+            <span class="contact-icon">📞</span> +90 544 295 17 61
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h3>Experience & Volunteering</h3>
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div>
+            <div class="exp-title">IT Intern</div>
+            <div class="exp-org">Social Office</div>
+            <div class="exp-date">July 2025 – August 2025</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div>
+            <div class="exp-title">Executive Secretary</div>
+            <div class="exp-org">IUE Social Responsibility Club</div>
+            <div class="exp-date">2019 – 2020</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div>
+            <div class="exp-title">Board Member</div>
+            <div class="exp-org">IUE Cinema Club</div>
+            <div class="exp-date">2020 – 2021</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div>
+            <div class="exp-title">Board Member</div>
+            <div class="exp-org">IUE Drama Club</div>
+            <div class="exp-date">2021 – 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <a href="#home">Esra Kamalak</a> · İzmir, Turkey ·
+      <a href="https://github.com/lilblackmerry" target="_blank">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/esra-kamalak-4673140835/" target="_blank">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
